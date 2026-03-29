@@ -58,5 +58,5 @@
     "prettier": "^3.8.1",
     "typescript-eslint": "^8.57.2"
   },
-  "prepare": "husky"
+  "prepare": "husky install"
 }
