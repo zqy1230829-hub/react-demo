@@ -4,13 +4,13 @@ module.exports ={
 // 括号内部不要出现空格
 bracketSpacing:true,
 // 行结束符使用Unix格式
-endofLine: 'lf',
+endOfLine: 'lf',
 // true: Put > on the last line instead of at a new line
 jsxBracketSameLine: false,
 // 行宽
-printwidth:100,
+printWidth:100,
 //换行方式
-prosewrap: 'preserve',
+proseWrap: 'preserve',
 //分号
 semi: false,
 // 使用单引号
