@@ -1,0 +1,84 @@
+import React from 'react'
+import logo from './logo.svg'
+import './App.css'
+
+function App() {
+  const flag = true
+
+  function Hello() {
+    if (flag) {
+      return <p>hello</p>
+    } else {
+      return <p>你好</p>
+    }
+  }
+  function sayHi(user: string) {
+    if (user) {
+      return <p>hello:{user}</p>
+    } else {
+      return <p>hello:new user</p>
+    }
+  }
+  interface user {
+    name: string
+    gender: 'male' | 'female'
+  }
+  function Sayhi2({ name, gender }: user) {
+    if (name) {
+      return (
+        <p>
+          hello:{gender} user , {name}
+        </p>
+      )
+    } else {
+      return <p>hello:new user</p>
+    }
+  }
+  // 假设这个username是唯一的 在map函数中key需要必须且具有唯一性
+  const list = [
+    { username: 'zhangsan', name: '张三' },
+    { username: 'lisi', name: '李四' },
+    { username: 'wangwu', name: '王五' },
+  ]
+  return (
+    <div className="App">
+      <header className="App-header">
+        <img src={logo} className="App-logo" alt="logo" />
+        <p>
+          Edit <code>src/App.tsx</code> and save to reload.
+        </p>
+        <p>{/*我是注释 括号里面可以加入注释 函数 表达式 变量*/}</p>
+        <p>{flag && <p>Hello</p>}</p>
+        <p>{flag ? <p>hello</p> : null}</p>
+        <p>
+          <Hello></Hello>
+          {/*标签首字母大写 自定义组件(函数 无参数) */}
+          <p>{sayHi('lihua')}</p>
+          <Sayhi2 name="a" gender="female" />
+        </p>
+        <ul>
+          {list.map(user => {
+            const { username, name } = user
+            return <li key={username}>{name}</li>
+          })}
+          {/* 最好不要用index作为key 在对list作修改的时候index值会发生变化*/}
+          {/* {list.map((user, index) => {
+            const { username, name } = user
+            return <li key={index}>{name}</li>
+          })} */}
+        </ul>
+
+        <a
+          className="App-link"
+          href="https://reactjs.org"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Learn React
+        </a>
+      </header>
+    </div>
+  )
+}
+
+export default App
